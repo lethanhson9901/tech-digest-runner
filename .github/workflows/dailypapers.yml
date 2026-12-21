@@ -39,7 +39,7 @@ jobs:
           
           docker run --rm \
             -v /tmp/td-config:/app/config:ro \
-            sonlt173346hust/tech-digest-workflow@sha256:ba20af7e7bdebf58393d29436901690c3fd01e24bdcac668178cd73df894581a \
+            sonlt173346hust/tech-digest-workflow@sha256:0b7abbb9fa7ac2d7cb4c2254b1ca8d8895b5479c808e603c0b1a1bbdcdc91b94 \
             --dailypapers-only \
             --dailypapers-max-papers ${MAX_PAPERS} \
             ${DATE_ARG} \
