@@ -1,0 +1,23 @@
+name: Keep Alive
+
+on:
+  schedule:
+    - cron: "0 0 1 * *"  # First day of every month — well within GitHub's 60-day inactivity limit
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit keep-alive timestamp
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          echo "Last keep-alive: $(date -u '+%Y-%m-%d %H:%M UTC')" > keep-alive.txt
+          git add keep-alive.txt
+          git commit -m "chore: keep-alive $(date -u '+%Y-%m')"
+          git push
